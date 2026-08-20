@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
 
@@ -10,22 +9,18 @@
                    maximum-scale=1.0,
                    user-scalable=no">
 
-    <title>A Prayer I Was Never Meant to Say</title>
+    <title>A Prayer I Was Not Meant to Say</title>
 
-    <!-- Google Font -->
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link
-        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
-        rel="stylesheet"
-    >
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
 
     <!-- Font Awesome -->
-    <link
-        rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    >
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
 
@@ -35,6 +30,1024 @@
             box-sizing: border-box;
             -webkit-tap-highlight-color: transparent;
         }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #121212;
+            color: #ffffff;
+
+            width: 100%;
+            height: 100vh;
+            height: 100dvh;
+
+            display: flex;
+            flex-direction: column;
+
+            overflow: hidden;
+        }
+
+        /* =========================================
+           PLAYLIST VIEW
+        ========================================= */
+
+        #playlist-view {
+            flex: 1;
+
+            display: flex;
+            flex-direction: column;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    #3a5a40 0%,
+                    #243b29 30%,
+                    #121212 70%
+                );
+
+            overflow-y: auto;
+
+            padding: 30px;
+        }
+
+        .header {
+            display: flex;
+            align-items: flex-end;
+
+            gap: 25px;
+
+            margin-bottom: 30px;
+        }
+
+        .cover-art {
+            width: 190px;
+            height: 190px;
+
+            object-fit: cover;
+
+            border-radius: 8px;
+
+            background: #282828;
+
+            box-shadow:
+                0 10px 30px rgba(0,0,0,0.5);
+
+            flex-shrink: 0;
+        }
+
+        .playlist-info h4 {
+            font-size: 12px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 1px;
+
+            margin-bottom: 8px;
+        }
+
+        .playlist-info h1 {
+            font-size: 36px;
+
+            font-weight: 800;
+
+            line-height: 1.2;
+
+            margin-bottom: 15px;
+        }
+
+        .playlist-info p {
+            color: #b3b3b3;
+
+            font-size: 14px;
+        }
+
+        /* =========================================
+           PLAY BUTTON
+        ========================================= */
+
+        .controls {
+            display: flex;
+
+            align-items: center;
+
+            margin-bottom: 25px;
+        }
+
+        .play-btn {
+            width: 56px;
+            height: 56px;
+
+            background: #1db954;
+
+            border-radius: 50%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            color: #000;
+
+            font-size: 22px;
+
+            cursor: pointer;
+
+            transition:
+                transform 0.2s,
+                background 0.2s;
+        }
+
+        .play-btn:hover {
+            transform: scale(1.05);
+
+            background: #1ed760;
+        }
+
+        /* =========================================
+           TRACK LIST
+        ========================================= */
+
+        .track-list {
+            width: 100%;
+
+            border-collapse: collapse;
+        }
+
+        .track-list th {
+            text-align: left;
+
+            color: #b3b3b3;
+
+            font-size: 12px;
+
+            text-transform: uppercase;
+
+            padding-bottom: 10px;
+
+            border-bottom:
+                1px solid rgba(255,255,255,0.1);
+        }
+
+        .track-row {
+            cursor: pointer;
+
+            transition:
+                background 0.2s;
+        }
+
+        .track-row:hover {
+            background:
+                rgba(255,255,255,0.1);
+        }
+
+        .track-row td {
+            padding: 12px 10px;
+
+            color: #b3b3b3;
+
+            font-size: 14px;
+        }
+
+        .track-title {
+            color: #ffffff;
+
+            font-size: 16px;
+
+            font-weight: 600;
+        }
+
+        .track-artist {
+            color: #b3b3b3;
+
+            font-size: 13px;
+
+            margin-top: 3px;
+        }
+
+        /* =========================================
+           PLAYER VIEW
+        ========================================= */
+
+        #player-view {
+            display: none;
+
+            flex: 1;
+
+            flex-direction: column;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    #1c3323 0%,
+                    #0f1c13 45%,
+                    #0a0a0a 100%
+                );
+
+            padding: 20px 40px;
+
+            min-height: 0;
+
+            overflow: hidden;
+        }
+
+        /* =========================================
+           TOP NAV
+        ========================================= */
+
+        .top-nav {
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            height: 35px;
+
+            flex-shrink: 0;
+        }
+
+        .back-btn {
+            background: none;
+
+            border: none;
+
+            color: #b3b3b3;
+
+            font-size: 16px;
+
+            cursor: pointer;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+        }
+
+        .back-btn:hover {
+            color: #ffffff;
+        }
+
+        /* =========================================
+           NOW PLAYING
+        ========================================= */
+
+        .now-playing-header {
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+
+            padding:
+                12px 0 15px 0;
+
+            border-bottom:
+                1px solid rgba(255,255,255,0.1);
+
+            flex-shrink: 0;
+        }
+
+        .mini-art {
+            width: 55px;
+            height: 55px;
+
+            object-fit: cover;
+
+            border-radius: 5px;
+
+            background: #282828;
+
+            flex-shrink: 0;
+        }
+
+        .now-playing-title {
+            font-size: 18px;
+
+            font-weight: 700;
+        }
+
+        .now-playing-artist {
+            margin-top: 4px;
+
+            color: #b3b3b3;
+
+            font-size: 13px;
+        }
+
+        /* =========================================
+           LYRICS / POEM
+        ========================================= */
+
+        #lyrics-viewport {
+            flex: 1;
+
+            min-height: 0;
+
+            overflow-y: auto;
+
+            scroll-behavior: smooth;
+
+            padding: 150px 15px;
+
+            scrollbar-width: none;
+        }
+
+        #lyrics-viewport::-webkit-scrollbar {
+            display: none;
+        }
+
+        #lyrics-container {
+            width: 100%;
+
+            max-width: 800px;
+
+            margin: 0 auto;
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 24px;
+        }
+
+        .lyric-line {
+            font-size: 28px;
+
+            line-height: 1.4;
+
+            font-weight: 700;
+
+            color:
+                rgba(255,255,255,0.3);
+
+            cursor: pointer;
+
+            transition:
+                color 0.4s ease,
+                transform 0.4s ease,
+                text-shadow 0.4s ease;
+
+            transform-origin: left center;
+
+            user-select: none;
+        }
+
+        .lyric-line:hover {
+            color:
+                rgba(255,255,255,0.65);
+        }
+
+        .lyric-line.active {
+            color: #ffffff;
+
+            transform: scale(1.05);
+
+            text-shadow:
+                0 0 20px
+                rgba(255,255,255,0.25);
+        }
+
+        .highlight-title {
+            color:
+                rgba(30,215,96,0.45);
+
+            font-size: 32px;
+        }
+
+        .highlight-title.active {
+            color: #1ed760;
+
+            text-shadow:
+                0 0 25px
+                rgba(30,215,96,0.4);
+        }
+
+        .spacer-line {
+            height: 20px;
+        }
+
+        /* =========================================
+           AUDIO ERROR
+        ========================================= */
+
+        #audio-error {
+            display: none;
+
+            color: #ff8585;
+
+            font-size: 12px;
+
+            padding: 10px;
+
+            text-align: center;
+
+            background:
+                rgba(255,0,0,0.08);
+        }
+
+        /* =========================================
+           BOTTOM PLAYER
+        ========================================= */
+
+        .bottom-bar {
+            height: 80px;
+
+            background: #000000;
+
+            border-top:
+                1px solid #282828;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 20px;
+
+            flex-shrink: 0;
+
+            z-index: 10;
+        }
+
+        .bar-track-info {
+            width: 30%;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 15px;
+        }
+
+        .bar-controls {
+            width: 40%;
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+
+            gap: 8px;
+        }
+
+        .bar-buttons {
+            display: flex;
+
+            align-items: center;
+
+            gap: 22px;
+
+            color: #b3b3b3;
+        }
+
+        .bar-buttons i {
+            cursor: pointer;
+        }
+
+        .bar-buttons i:hover {
+            color: #ffffff;
+        }
+
+        .play-pause-bar {
+            font-size: 28px;
+
+            color: #ffffff;
+        }
+
+        .progress-container {
+            width: 100%;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            font-size: 11px;
+
+            color: #b3b3b3;
+        }
+
+        .progress-bar {
+            flex: 1;
+
+            height: 4px;
+
+            background: #4f4f4f;
+
+            border-radius: 5px;
+
+            overflow: hidden;
+
+            cursor: pointer;
+        }
+
+        .progress-fill {
+            width: 0%;
+
+            height: 100%;
+
+            background: #1db954;
+        }
+
+        /* =========================================
+           MOBILE
+        ========================================= */
+
+        @media (max-width: 768px) {
+
+            #playlist-view {
+                padding: 20px 16px;
+            }
+
+            .header {
+                flex-direction: column;
+
+                align-items: center;
+
+                text-align: center;
+
+                gap: 15px;
+            }
+
+            .cover-art {
+                width: 160px;
+                height: 160px;
+            }
+
+            .playlist-info h1 {
+                font-size: 22px;
+            }
+
+            .controls {
+                justify-content: center;
+            }
+
+            .track-list th:nth-child(3),
+            .track-row td:nth-child(3) {
+                display: none;
+            }
+
+            #player-view {
+                padding: 12px 18px;
+            }
+
+            #lyrics-viewport {
+                padding: 110px 0;
+            }
+
+            .lyric-line {
+                font-size: 20px;
+
+                line-height: 1.4;
+            }
+
+            .highlight-title {
+                font-size: 23px;
+            }
+
+            .bottom-bar {
+                height: auto;
+
+                padding: 12px 15px;
+
+                flex-direction: column;
+
+                gap: 10px;
+            }
+
+            .bar-track-info {
+                width: 100%;
+            }
+
+            .bar-controls {
+                width: 100%;
+            }
+
+            .bar-buttons {
+                gap: 25px;
+            }
+
+            .bottom-bar > div:last-child {
+                display: none;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- =====================================================
+     AUDIO
+===================================================== -->
+
+<audio id="music" preload="metadata">
+
+    <source
+        src="kalapastangan.mp3"
+        type="audio/mpeg"
+    >
+
+</audio>
+
+
+<!-- =====================================================
+     PLAYLIST
+===================================================== -->
+
+<div id="playlist-view">
+
+    <div class="header">
+
+        <img
+            src="photo.jpeg"
+            alt="Playlist Cover"
+            class="cover-art"
+        >
+
+        <div class="playlist-info">
+
+            <h4>
+                Public Playlist
+            </h4>
+
+            <h1>
+                A Prayer I Was Not Meant to Say
+            </h1>
+
+            <p>
+                Created by Sainz • 1 song
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="controls">
+
+        <div
+            class="play-btn"
+            onclick="playTrack()"
+        >
+
+            <i class="fa-solid fa-play"></i>
+
+        </div>
+
+    </div>
+
+
+    <table class="track-list">
+
+        <thead>
+
+            <tr>
+
+                <th style="width:35px;">
+                    #
+                </th>
+
+                <th>
+                    Title
+                </th>
+
+                <th>
+                    Album
+                </th>
+
+                <th style="text-align:right;">
+                    <i class="fa-regular fa-clock"></i>
+                </th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            <tr
+                class="track-row"
+                onclick="playTrack()"
+            >
+
+                <td>
+                    1
+                </td>
+
+                <td>
+
+                    <div class="track-title">
+                        Kalapastangan
+                    </div>
+
+                    <div class="track-artist">
+                        Fitterkarma
+                    </div>
+
+                </td>
+
+                <td>
+                    A Prayer I Was Not Meant to Say
+                </td>
+
+                <td
+                    id="track-duration"
+                    style="text-align:right;"
+                >
+                    0:00
+                </td>
+
+            </tr>
+
+        </tbody>
+
+    </table>
+
+
+    <div id="audio-error">
+
+        Unable to load
+        <b>kalapastangan.mp3</b>.
+
+        Make sure the MP3 file is in the
+        same folder as this HTML file.
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     PLAYER
+===================================================== -->
+
+<div id="player-view">
+
+    <div class="top-nav">
+
+        <button
+            class="back-btn"
+            onclick="showPlaylist()"
+        >
+
+            <i class="fa-solid fa-chevron-left"></i>
+
+            Back
+
+        </button>
+
+
+        <span
+            style="
+                color:#b3b3b3;
+                font-size:12px;
+                text-transform:uppercase;
+                letter-spacing:1px;
+            "
+        >
+            Lyrics
+        </span>
+
+
+        <div style="width:45px;"></div>
+
+    </div>
+
+
+    <!-- NOW PLAYING -->
+
+    <div class="now-playing-header">
+
+        <img
+            src="photo.jpeg"
+            alt="Kalapastangan Cover"
+            class="mini-art"
+        >
+
+        <div>
+
+            <div class="now-playing-title">
+                Kalapastangan
+            </div>
+
+            <div class="now-playing-artist">
+                Fitterkarma
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         POEM
+    ================================================= -->
+
+    <div id="lyrics-viewport">
+
+        <div id="lyrics-container">
+
+
+            <div
+                class="lyric-line highlight-title"
+                data-index="0"
+            >
+                A Prayer I Was Not Meant to Say
+            </div>
+
+
+            <div
+                class="lyric-line"
+                data-index="1"
+            >
+                I was taught that some things are sacred,
+            </div>
+
+
+            <div
+                class="lyric-line"
+                data-index="2"
+            >
+                That some names should only be spoken with reverence.
+            </div>
+
+
+            <div
+                class="lyric-line"
+                data-index="3"
+            >
+                But then you came into my life,
+            </div>
+
+
+            <div
+                class="lyric-line"
+                data-index="4"
+            >
+                And somehow, I began to whisper yours like a prayer.
+            </div>
+
+
+            <div class="spacer-line"></div>
+
+
+            <div
+                class="lyric-line"
+                data-index="5"
+            >
+                Maybe this is a kind of blasphemy,
+            </div>
+
+
+            <div
+                class="lyric-line"
+                data-index="6"
+            >
+                To place a mortal heart upon an altar.
+            </div>
+
+
+            <div
+                class="lyric-line"
+                data-index="7"
+            >
+                To look at someone and wonder
+            </div>
+
+
+            <div
+                class="lyric-line"
+                data-index="8"
+            >
+                How something so human could feel so divine.
+            </div>
+
+
+            <div class="spacer-line"></div>
+
+
+            <div
+                class="lyric-line"
+                data-index="9"
+            >
+                I know you are not a god.
+            </div>
+
+
+            <div
+                class="lyric-line"
+                data-index="10"
+            >
+                You have flaws, fears, and moments of doubt.
+            </div>
+
+
+            <div
+                class="lyric-line"
+                data-index="11"
+            >
+                You can hurt me without meaning to,
+            </div>
+
+
+            <div
+                class="lyric-line"
+                data-index="12"
+            >
+                And disappear when I need you most.
+            </div>
+
+
+            <div
+                class="lyric-line"
+                data-index="13"
+            >
+                Yet somehow, I still find something holy in you.
+            </div>
+
+
+            <div class="spacer-line"></div>
+
+
+            <div
+                class="lyric-line"
+                data-index="14"
+            >
+                Perhaps that is where I went wrong.
+            </div>
+
+
+            <div
+                class="lyric-line"
+                data-index="15"
+            >
+                I stopped asking heaven for something to believe in,
+            </div>
+
+
+            <div
+                class="lyric-line"
+                data-index="16"
+            >
+                Because I found a reason to believe in tomorrow
+            </div>
+
+
+            <div
+                class="lyric-line"
+                data-index="17"
+            >
+                Every time you smiled at me.
+            </div>
+
+
+            <div class="spacer-line"></div>
+
+
+            <div
+                class="lyric-line"
+                data-index="18"
+            >
+                If loving you is a sin,
+            </div>
+
+
+            <div
+                class="lyric-line"
+                data-index="19"
+            >
+                Then let heaven decide what my heart deserves.
+            </div>
+
+
+            <div
+                class="lyric-line"
+                data-index="20"
+            >
+                I never asked you to become my salvation.
+            </div>
+
+
+            <div
+                class="lyric-line"
+                data-index="21"
+            >
+                I only wanted you to stay.
+            </div>
+
+
+            <div class="spacer-line"></div>
+
+
+            <div
+                class="lyric-line"
+                data-index="22"
+            >
+                And if this devotion is a form of blasphemy,
+            </div>        }
 
         body {
             font-family: 'Montserrat', sans-serif;
